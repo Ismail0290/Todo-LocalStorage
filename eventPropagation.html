@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event Propagation Example</title>
+    <style>
+        div {
+            border: 1px solid black;
+            padding: 20px;
+            margin: 10px;
+        }
+        #outer { background-color: lightblue; }
+        #inner { background-color: lightcoral; }
+        #button { background-color: lightgreen; }
+    </style>
+</head>
+<body>
+    <div id="outer">
+        Outer Div
+        <div id="inner">
+            Inner Div
+            <button id="button">Click Me</button>
+        </div>
+    </div>
+
+    <script>
+        const outerDiv = document.getElementById('outer');
+        const innerDiv = document.getElementById('inner');
+        const button = document.getElementById('button');
+
+        // Event listeners for capturing phase
+        // outerDiv.addEventListener('click', () => {
+        //     console.log('Outer Div - Capturing');
+        // }, { capture: true });
+
+        // innerDiv.addEventListener('click', () => {
+        //     console.log('Inner Div - Capturing');
+        // }, { capture: true });
+
+        // button.addEventListener('click', () => {
+        //     console.log('Button - Capturing');
+        // }, { capture: true });
+
+        // Event listeners for bubbling phase
+        outerDiv.addEventListener('click', () => {
+            console.log('Outer Div - Bubbling');
+        });
+
+        innerDiv.addEventListener('click', () => {
+            console.log('Inner Div - Bubbling');
+        });
+
+        button.addEventListener('click', () => {
+            console.log('Button - Bubbling');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ClassList Toggle Example</title>
+    <style>
+        .highlight {
+            background-color: yellow;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <p id="myParagraph">This is a paragraph that will be highlighted.</p>
+    <button id="toggleButton">Toggle Highlight</button>
+
+    <script>
+        const myParagraph = document.getElementById('myParagraph');
+        const toggleButton = document.getElementById('toggleButton');
+
+        toggleButton.addEventListener('click', () => {
+            myParagraph.classList.toggle('highlight');
+        });
+    </script>
+</body>
+</html>
